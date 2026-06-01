@@ -7,36 +7,36 @@
 
 ## Framework & Output
 
-- **Framework:** [HTML/CSS/JS (vanilla) / React / Next.js / Astro / Vue / Svelte / No preference]
-- **Output format:** [Single HTML file / Multi-file component structure / Full project scaffold]
-- **CSS approach:** [Embedded `<style>` / CSS file / Tailwind / CSS Modules / Styled Components]
-- **JavaScript approach:** [Vanilla JS / TypeScript / JSX / No preference]
-- **Package manager:** [npm / yarn / pnpm / None (no build step)]
+- **Platform:** HighLevel (GoHighLevel) AI Studio — GHL-native website builder
+- **Output format:** GHL-native website pages (not exported HTML/React/Next.js)
+- **CSS approach:** GHL theme system and built-in style controls
+- **JavaScript:** GHL-managed (no custom build step)
+- **Package manager:** Not applicable — GHL managed
 
 ---
 
 ## Hosting & Deployment
 
-- **Hosting target:** [Vercel / Netlify / GitHub Pages / Cloudflare Pages / AWS / Other: specify]
-- **Custom domain:** [Yes — [yourdomain.com] / No / Not yet]
-- **Environment:** [Static only / Serverless functions needed / Full backend needed]
+- **Hosting target:** HighLevel (GHL managed hosting)
+- **Custom domain:** Yes — vsihomelending.com (or new domain — confirm with client)
+- **Environment:** GHL static + GHL serverless for forms and automations
 
 ---
 
 ## Integrations
 
-> *For each integration, specify what it does and any relevant account/config details.*
+> All integrations run through the GHL ecosystem. No third-party form or booking tools needed.
 
 | Integration | Purpose | Notes |
 |-------------|---------|-------|
-| [e.g. Stripe] | [Payments] | [Test mode / Live mode / Which products] |
-| [e.g. Mailchimp] | [Email list] | [Which audience ID] |
-| [e.g. Supabase] | [Database / Auth] | [Project URL needed] |
-| [e.g. Google Analytics] | [Analytics] | [Measurement ID: G-XXXXXXX] |
-| [e.g. Calendly] | [Booking] | [Embed or link] |
-| [e.g. Formspree] | [Form handling] | [Form ID: xxxxxxx] |
-
-*Add rows as needed. Remove rows that don't apply.*
+| GHL CRM | All form submissions and consultation bookings feed into GHL pipeline | Configure lead pipeline stages: New Lead → Contacted → Qualified → Closed |
+| GHL Calendar | Book a Consultation widget — embed on /book page and as CTA in homepage | Set up availability and confirmation automation in GHL |
+| GHL Forms | Contact form, quick quote request form | Fields: Name, Email, Phone, Loan Type, Message |
+| GHL Blog | CMS for future blog/resources section | P2 — configure after launch |
+| GHL Automations | Follow-up sequences triggered by form submission and calendar booking | Build: immediate confirmation email → same-day follow-up SMS → 48hr nurture email |
+| Google Analytics 4 | Traffic and conversion tracking | Embed GA4 Measurement ID in GHL site settings — configure in GHL's tracking code section |
+| Equal Housing Opportunity badge | Legal requirement — footer image | Use official EHO logo, link to HUD.gov |
+| NMLS disclosure | Legal requirement — footer text on every page | See compliance language in 01-content.md |
 
 ---
 
@@ -44,57 +44,53 @@
 
 | Form | Fields | Where Data Goes | Notes |
 |------|--------|----------------|-------|
-| [e.g. Contact form] | [Name, Email, Message] | [Formspree / email] | [Any validation rules] |
-| [e.g. Newsletter] | [Email only] | [Mailchimp] | [Double opt-in?] |
-| [e.g. Waitlist] | [Name, Email] | [Supabase table] | [Confirmation email?] |
+| Book a Consultation | GHL Calendar widget | GHL Calendar + CRM | Trigger confirmation email + SMS automation |
+| Contact / Quick Quote | Name, Email, Phone, Loan Type, Message | GHL CRM | Trigger immediate notification to VSI team + confirmation to user |
 
 ---
 
 ## Authentication
 
-- **Auth needed:** [Yes / No]
-- **If yes — auth method:** [Email + password / Magic link / Google OAuth / GitHub OAuth / Multiple]
-- **Auth provider:** [Supabase / Firebase / Auth0 / NextAuth / Clerk / Custom]
-- **Protected pages/routes:** [List which pages require login]
-- **User roles:** [Single role / Admin + User / Custom: describe]
+- **Auth needed:** No — public marketing site only
 
 ---
 
 ## CMS & Content Management
 
-- **CMS needed:** [Yes / No]
-- **Who updates content:** [Developer only / Non-technical editor / Both]
-- **CMS preference:** [Sanity / Contentful / Notion / Prismic / Strapi / Markdown files / None]
-- **Content types managed via CMS:** [Blog posts / Team members / Products / Testimonials / All / None]
-- **Localization / multi-language:** [Yes — languages: [list] / No]
+- **CMS needed:** Yes — for future blog and resources
+- **Who updates content:** Non-technical editor (VSI team)
+- **CMS provider:** GHL Blog (built-in)
+- **Content types managed via CMS:** Blog posts, market updates, homebuyer guides
+- **Localization:** No
 
 ---
 
 ## Performance & SEO
 
-- **SEO priority:** [Critical (content/blog site) / Important (marketing site) / Low (internal tool)]
-- **Core Web Vitals target:** [LCP < 2.5s / FID < 100ms / CLS < 0.1 — or "best effort"]
-- **Lighthouse score goal:** [90+ / 80+ / Not a priority]
-- **Image optimization:** [Yes — use next/image or similar / Manual / Not needed]
-- **Sitemap needed:** [Yes / No]
-- **Robots.txt needed:** [Yes / No]
-- **Structured data / schema markup:** [Yes — type: [Article/Product/FAQ/etc] / No]
+- **SEO priority:** Important — local SEO is a primary acquisition channel for this business
+- **GHL SEO settings:** Fill in page title and meta description for every page (see 01-content.md for homepage values; write equivalent for each inner page)
+- **Image optimization:** Compress all photography before upload to GHL — target under 400KB per image, use WebP where GHL supports it
+- **Sitemap:** GHL auto-generates — confirm it's enabled in site settings
+- **Structured data:** Add LocalBusiness schema markup for VSI — name, address, phone, service area (Fort Wayne, IN; Indiana; Michigan)
+- **Google Business:** Ensure vsihomelending.com is linked to Google Business profile for local search visibility
 
 ---
 
 ## Browser & Device Support
 
-- **Minimum browser support:** [Last 2 versions / Modern only (Chrome/Firefox/Safari/Edge)]
-- **Accessibility target:** [WCAG AA / WCAG AAA / Best effort / Not specified]
+- **Minimum browser support:** Last 2 versions of Chrome, Firefox, Safari, Edge
+- **Accessibility target:** WCAG AA best effort — proper heading hierarchy, alt text on all images, sufficient color contrast, keyboard-navigable forms
 
-> *Responsive breakpoints and layout behavior: see **04-structure.md**.*
+> Responsive breakpoints and layout behavior: see **04-structure.md**.
 
 ---
 
 ## Known Constraints
 
-> *Anything the AI must know that doesn't fit above.*
-
-- [e.g. "Must work without JavaScript for core content (progressive enhancement)"]
-- [e.g. "No external API calls on the client — proxy through serverless functions"]
-- [e.g. "No paid npm packages — open source only"]
+- **No specific interest rates may be advertised** — Reg Z trigger term rules require full APR disclosure if a rate is mentioned. Use "competitive rates" language and drive to a quote form instead.
+- **No guarantee language** — "guaranteed approval," "lowest rates," "best rate" are prohibited. Flag any copy that makes a performance promise.
+- **NMLS# 38072 required on every page footer** — as DBA of Polaris Home Funding Corp
+- **Equal Housing Opportunity logo required** — display in footer of every page
+- **State licensing disclosure required** — "Licensed to conduct mortgage loan business in Indiana and Michigan"
+- **"Subject to credit approval" required** — near all loan-related CTAs and application links
+- **No standard analytics that capture PII in URLs** — confirm GA4 is configured with data redaction enabled
